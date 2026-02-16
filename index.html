@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Healthy U | Wellness & Recovery Center</title>
+  <meta name="description" content="Healthy U Wellness Center in Flushing, NY. Infrared recovery, InBody consultation, wellness & nutrition support. No free trial (except InBody). Single-session tickets available." />
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --muted:#a7b6c8;
+      --text:#eaf1fb;
+      --line:rgba(255,255,255,.10);
+      --accent:#63e6be;
+      --accent2:#74c0fc;
+      --shadow: 0 18px 45px rgba(0,0,0,.45);
+      --radius:18px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(99,230,190,.18), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(116,192,252,.14), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,15,20,.78), rgba(11,15,20,.25));
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      max-width:var(--max); margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:14px 24px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800}
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: conic-gradient(from 180deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+    }
+    .nav-actions{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:999px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .btn.primary{
+      border-color: rgba(99,230,190,.45);
+      background: linear-gradient(135deg, rgba(99,230,190,.22), rgba(116,192,252,.16));
+    }
+    .lang{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius:999px;
+      padding:10px 12px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .lang:hover{background: rgba(255,255,255,.09)}
+    .hero{
+      padding:48px 0 14px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 940px){ .hero{grid-template-columns:1fr; padding-top:26px} }
+    .panel{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      padding:26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .panel:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(600px 220px at 25% 0%, rgba(99,230,190,.18), transparent 60%),
+        radial-gradient(700px 240px at 85% 15%, rgba(116,192,252,.16), transparent 55%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .panel > *{position:relative}
+    .kicker{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+      color:var(--muted); font-weight:900; letter-spacing:.2px;
+      font-size:12px; text-transform:uppercase;
+    }
+    .pill{
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:6px 10px;
+      background: rgba(255,255,255,.05);
+      font-weight:800;
+      color: rgba(234,241,251,.92);
+    }
+    h1{margin:14px 0 10px; font-size:44px; line-height:1.15}
+    @media (max-width:520px){h1{font-size:36px}}
+    .sub{color:var(--muted); font-size:16px; margin:0 0 14px}
+    .cta-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .mini{
+      margin-top:14px; color:rgba(234,241,251,.88);
+      font-size:13px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.03);
+    }
+    .side{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      padding:22px;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .stat{
+      padding:14px;
+      border-radius:16px;
+      background: rgba(17,24,35,.55);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .stat strong{display:block; font-size:15px}
+    .stat span{color:var(--muted); font-size:13px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      padding:18px;
+    }
+    .col-12{grid-column: span 12;}
+    .col-8{grid-column: span 8;}
+    .col-6{grid-column: span 6;}
+    .col-4{grid-column: span 4;}
+    @media (max-width: 900px){ .col-8,.col-6,.col-4{grid-column: span 12;} }
+    .card h2,.card h3{margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .list{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+    .list li{
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(17,24,35,.45);
+      color: rgba(234,241,251,.92);
+    }
+    .list small{color:var(--muted); display:block; margin-top:2px}
+    .trust{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;}
+    .badge{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding:8px 10px;
+      border-radius:999px;
+      color:rgba(234,241,251,.9);
+      font-weight:800;
+      font-size:12px;
+    }
+    .steps{display:grid; gap:10px; margin-top:10px}
+    .step{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:12px; border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(17,24,35,.45);
+    }
+    .num{
+      width:34px; height:34px; border-radius:12px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(99,230,190,.25), rgba(116,192,252,.20));
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:900;
+    }
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(17,24,35,.45);
+      border-radius:16px;
+      padding:12px;
+    }
+    details summary{cursor:pointer; font-weight:800}
+    details p{margin:8px 0 0; color:var(--muted)}
+    .footer{
+      margin-top:22px;
+      padding:18px 0 30px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .map{
+      width:100%;
+      height:260px;
+      border:0;
+      border-radius: var(--radius);
+      overflow:hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:14px; line-height:1.1;">Healthy U</div>
+          <div class="muted" style="font-size:12px;" data-i18n="nav.tagline">웰니스 & 회복 센터</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="lang" id="langBtn" aria-label="Toggle Language">KR / EN</button>
+        <a class="btn" href="#services" data-i18n="nav.services">서비스</a>
+        <a class="btn" href="#tickets" data-i18n="nav.tickets">티켓</a>
+        <a class="btn primary" href="#book" data-i18n="nav.book">예약</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="panel">
+        <div class="kicker">
+          <span class="pill" data-i18n="hero.p1">체성분 분석</span>
+          <span class="pill" data-i18n="hero.p2">원적외선 회복</span>
+          <span class="pill" data-i18n="hero.p3">웰니스 코칭</span>
+        </div>
+
+        <h1 data-i18n="hero.h1">몸을 회복하고, 건강을 리셋하세요.</h1>
+        <p class="sub" data-i18n="hero.sub">
+          인바디 기반 맞춤 상담 + 회복 세션 + 생활습관 가이드로 ‘측정 가능한 변화’를 만듭니다.
+        </p>
+
+        <div class="trust">
+          <span class="badge" data-i18n="trust.b1">전화/문자/DM로 즉시 예약</span>
+          <span class="badge" data-i18n="trust.b2">1회 티켓으로 시작</span>
+          <span class="badge" data-i18n="trust.b3">다회권/프로모션 할인</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#book" data-i18n="hero.cta1">지금 예약하기</a>
+          <a class="btn" href="tel:+12019569406" data-i18n="hero.cta2">전화하기</a>
+          <a class="btn" href="sms:+12019569406&body=Hi%20Christine!%20I%27d%20like%20to%20book%20a%20session.%20My%20goal%20is%3A%20____.%20Preferred%20day%2Ftime%3A%20____."
+             data-i18n="hero.cta3">문자 보내기</a>
+        </div>
+
+        <div class="mini" data-i18n="hero.notice">
+          안내: 인바디 상담 외 무료 체험은 제공하지 않습니다. 대신 1회 이용 티켓으로 부담 없이 경험하실 수 있어요.
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="stat">
+          <strong data-i18n="side.s1t">첫 방문 추천 흐름</strong>
+          <span data-i18n="side.s1d">인바디 상담 → 1회 세션 → 패키지 업그레이드(할인)</span>
+        </div>
+        <div class="stat">
+          <strong data-i18n="side.s2t">예약이 쉬운 이유</strong>
+          <span data-i18n="side.s2d">지금 연락만 주시면 방문 후 목표에 맞춰 플랜을 제안합니다.</span>
+        </div>
+        <div class="stat">
+          <strong data-i18n="side.s3t">가격 공개 없이도 OK</strong>
+          <span data-i18n="side.s3d">문의 시 ‘현재 가능한 티켓/프로모션’으로 가장 효율적으로 안내합니다.</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary" href="https://www.instagram.com/lean_fit_healthy_withchristine/" target="_blank" rel="noopener"
+             data-i18n="side.cta1">인스타 DM</a>
+          <a class="btn" href="tel:+12019569406" data-i18n="side.cta2">전화 예약</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid" id="services">
+      <div class="card col-12">
+        <h2 data-i18n="services.h2">서비스</h2>
+        <p class="muted" data-i18n="services.sub">목표에 맞게 선택하세요: 체지방 관리, 회복, 스트레스 완화, 웰니스 리셋.</p>
+        <ul class="list">
+          <li data-i18n="services.s1">원적외선 회복 세션 <small>릴렉스, 회복 지원, 스트레스 완화</small></li>
+          <li data-i18n="services.s2">체성분 상담 (인바디) <small>체지방/근육 밸런스 및 변화 추적</small></li>
+          <li data-i18n="services.s3">웰니스 & 해독 서포트 <small>단기 리셋 또는 구조화된 프로그램</small></li>
+          <li data-i18n="services.s4">영양 & 생활습관 코칭 <small>실천 가능한 습관 중심 가이드</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid" id="tickets">
+      <div class="card col-12">
+        <h2 data-i18n="tickets.h2">티켓 & 패키지</h2>
+        <p class="muted" data-i18n="tickets.sub">
+          인바디 상담 외 무료 체험은 제공하지 않습니다. 1회 티켓으로 시작한 후, 다회권으로 업그레이드하면 더 큰 혜택을 받으실 수 있어요.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#book" data-i18n="tickets.cta1">지금 예약하기</a>
+          <a class="btn" href="sms:+12019569406&body=Hi%20Christine!%20Can%20you%20share%20current%20ticket%20options%20and%20promotions%3F%20My%20goal%20is%3A%20____."
+             data-i18n="tickets.cta2">프로모션 문의 문자</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="faq">
+      <div class="card col-12">
+        <h2 data-i18n="faq.h2">자주 묻는 질문</h2>
+        <div class="steps">
+          <details open>
+            <summary data-i18n="faq.q1">무료 체험이 있나요?</summary>
+            <p data-i18n="faq.a1">인바디 상담 외 무료 체험은 제공하지 않습니다. 대신 1회 티켓으로 부담 없이 경험하실 수 있고, 이후 패키지로 업그레이드 시 할인 혜택이 있습니다.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">처음 방문하면 무엇부터 하나요?</summary>
+            <p data-i18n="faq.a2">인바디 분석과 간단한 상담으로 목표를 정한 뒤, 오늘 받을 세션(1회 또는 패키지)을 선택합니다.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">예약은 어떻게 하나요?</summary>
+            <p data-i18n="faq.a3">현재는 전화/문자/인스타 DM으로 빠르게 예약 가능합니다. 예약 링크가 준비되면 버튼이 자동 예약으로 업그레이드됩니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="book">
+      <div class="card col-8">
+        <h2 data-i18n="book.h2">예약 / 문의</h2>
+        <p class="muted" data-i18n="book.sub">
+          가장 빠른 방법: 문자 또는 인스타 DM으로 “희망 날짜/시간 + 목표”를 보내주세요.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="sms:+12019569406&body=Hi%20Christine!%20I%27d%20like%20to%20book%20a%20session.%20Preferred%20day%2Ftime%3A%20____.%20My%20goal%20is%3A%20____."
+             data-i18n="book.cta1">문자로 예약하기</a>
+          <a class="btn" href="tel:+12019569406" data-i18n="book.cta2">전화하기</a>
+          <a class="btn" href="https://www.instagram.com/lean_fit_healthy_withchristine/" target="_blank" rel="noopener"
+             data-i18n="book.cta3">인스타 DM</a>
+        </div>
+
+        <div class="mini" data-i18n="book.note">
+          안내: 인바디 상담 외 무료 체험은 제공하지 않습니다. 1회 티켓으로 이용 가능합니다.
+        </div>
+
+        <h3 style="margin-top:18px;" data-i18n="book.mapTitle">오시는 길</h3>
+        <iframe class="map" loading="lazy" allowfullscreen
+          src="https://www.google.com/maps?q=193-16%20Northern%20Blvd%202FL%20Flushing%20NY%2011358&output=embed"></iframe>
+      </div>
+
+      <div class="card col-4">
+        <h3 data-i18n="contact.h3">연락처</h3>
+        <ul class="list">
+          <li>Phone <small>201-956-9406</small></li>
+          <li>Instagram <small>@lean_fit_healthy_withchristine</small></li>
+          <li data-i18n="contact.c1">예약 방법 <small>문자 / 전화 / 인스타 DM</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer">
+      © <span id="year"></span> Healthy U · <span data-i18n="footer.small">실제 사진 3~6장(센터/세션/장비/본인)만 추가해도 예약 전환이 확 올라가요.</span>
+    </div>
+  </main>
+
+  <script>
+    const dict = {
+      en: {
+        "nav.tagline":"Wellness & Recovery Center",
+        "nav.services":"Services",
+        "nav.tickets":"Tickets",
+        "nav.book":"Book",
+
+        "hero.p1":"Body Composition",
+        "hero.p2":"Infrared Recovery",
+        "hero.p3":"Wellness Coaching",
+        "hero.h1":"Recharge your body. Reset your health.",
+        "hero.sub":"InBody-based consultation + recovery sessions + habit coaching — built for measurable change.",
+        "trust.b1":"Book by call/text/DM",
+        "trust.b2":"Start with 1 session",
+        "trust.b3":"Packages & seasonal savings",
+        "hero.cta1":"Book Now",
+        "hero.cta2":"Call",
+        "hero.cta3":"Text",
+        "hero.notice":"Note: We do not offer free trials (except InBody consultation). You can start with a single-session ticket.",
+
+        "side.s1t":"Recommended first visit flow",
+        "side.s1d":"InBody consult → 1 session → upgrade to package (save)",
+        "side.s2t":"Easy booking",
+        "side.s2d":"Message now; we personalize after you arrive.",
+        "side.s3t":"No need to post prices",
+        "side.s3d":"We’ll share current ticket/promo options that fit your goal.",
+        "side.cta1":"Instagram DM",
+        "side.cta2":"Call to Book",
+
+        "services.h2":"Services",
+        "services.sub":"Choose your goal: body composition, recovery, stress relief, or a wellness reset.",
+        "services.s1":"Infrared Recovery Sessions <small>Relaxation, recovery support, stress relief.</small>",
+        "services.s2":"Body Composition Consultation (InBody) <small>Understand fat/muscle balance and track progress.</small>",
+        "services.s3":"Wellness & Reset Support <small>Short reset or structured multi-week plan.</small>",
+        "services.s4":"Nutrition & Lifestyle Coaching <small>Simple habits + realistic guidance.</small>",
+
+        "tickets.h2":"Tickets & Packages",
+        "tickets.sub":"No free trials (except InBody consultation). Start with one session, then upgrade for savings.",
+        "tickets.cta1":"Book Now",
+        "tickets.cta2":"Text for promos",
+
+        "faq.h2":"FAQ",
+        "faq.q1":"Do you offer a free trial?",
+        "faq.a1":"We do not offer free trials (except InBody consultation). You can start with a single-session ticket and upgrade to packages for savings.",
+        "faq.q2":"What happens on my first visit?",
+        "faq.a2":"We begin with InBody + a quick consultation, then you choose today’s session (single or package).",
+        "faq.q3":"How do I book?",
+        "faq.a3":"For now, you can book quickly by call/text/Instagram DM. Once a booking link is ready, this page can be upgraded to online scheduling.",
+
+        "book.h2":"Book / Contact",
+        "book.sub":"Fastest: text or DM your preferred day/time + goal.",
+        "book.cta1":"Book by Text",
+        "book.cta2":"Call",
+        "book.cta3":"Instagram DM",
+        "book.note":"Note: No free trials (except InBody consultation). Single-session tickets available.",
+        "book.mapTitle":"Location",
+
+        "contact.h3":"Contact",
+        "contact.c1":"How to book <small>Text / Call / Instagram DM</small>",
+
+        "footer.small":"Add 3–6 real photos (center/session/you) to boost trust and bookings."
+      },
+      ko: {
+        "nav.tagline":"웰니스 & 회복 센터",
+        "nav.services":"서비스",
+        "nav.tickets":"티켓",
+        "nav.book":"예약",
+
+        "hero.p1":"체성분 분석",
+        "hero.p2":"원적외선 회복",
+        "hero.p3":"웰니스 코칭",
+        "hero.h1":"몸을 회복하고, 건강을 리셋하세요.",
+        "hero.sub":"인바디 기반 맞춤 상담 + 회복 세션 + 생활습관 가이드로 ‘측정 가능한 변화’를 만듭니다.",
+        "trust.b1":"전화/문자/DM로 즉시 예약",
+        "trust.b2":"1회 티켓으로 시작",
+        "trust.b3":"다회권/프로모션 할인",
+        "hero.cta1":"지금 예약하기",
+        "hero.cta2":"전화하기",
+        "hero.cta3":"문자 보내기",
+        "hero.notice":"안내: 인바디 상담 외 무료 체험은 제공하지 않습니다. 대신 1회 이용 티켓으로 부담 없이 경험하실 수 있어요.",
+
+        "side.s1t":"첫 방문 추천 흐름",
+        "side.s1d":"인바디 상담 → 1회 세션 → 패키지 업그레이드(할인)",
+        "side.s2t":"예약이 쉬운 이유",
+        "side.s2d":"지금 연락만 주시면 방문 후 목표에 맞춰 플랜을 제안합니다.",
+        "side.s3t":"가격 공개 없이도 OK",
+        "side.s3d":"문의 시 ‘현재 가능한 티켓/프로모션’으로 가장 효율적으로 안내합니다.",
+        "side.cta1":"인스타 DM",
+        "side.cta2":"전화 예약",
+
+        "services.h2":"서비스",
+        "services.sub":"목표에 맞게 선택하세요: 체지방 관리, 회복, 스트레스 완화, 웰니스 리셋.",
+        "services.s1":"원적외선 회복 세션 <small>릴렉스, 회복 지원, 스트레스 완화</small>",
+        "services.s2":"체성분 상담 (인바디) <small>체지방/근육 밸런스 및 변화 추적</small>",
+        "services.s3":"웰니스 & 해독 서포트 <small>단기 리셋 또는 구조화된 프로그램</small>",
+        "services.s4":"영양 & 생활습관 코칭 <small>실천 가능한 습관 중심 가이드</small>",
+
+        "tickets.h2":"티켓 & 패키지",
+        "tickets.sub":"인바디 상담 외 무료 체험은 제공하지 않습니다. 1회 티켓으로 시작한 후, 다회권으로 업그레이드하면 더 큰 혜택을 받으실 수 있어요.",
+        "tickets.cta1":"지금 예약하기",
+        "tickets.cta2":"프로모션 문의 문자",
+
+        "faq.h2":"자주 묻는 질문",
+        "faq.q1":"무료 체험이 있나요?",
+        "faq.a1":"인바디 상담 외 무료 체험은 제공하지 않습니다. 대신 1회 티켓으로 부담 없이 경험하실 수 있고, 이후 패키지로 업그레이드 시 할인 혜택이 있습니다.",
+        "faq.q2":"처음 방문하면 무엇부터 하나요?",
+        "faq.a2":"인바디 분석과 간단한 상담으로 목표를 정한 뒤, 오늘 받을 세션(1회 또는 패키지)을 선택합니다.",
+        "faq.q3":"예약은 어떻게 하나요?",
+        "faq.a3":"현재는 전화/문자/인스타 DM으로 빠르게 예약 가능합니다. 예약 링크가 준비되면 버튼이 자동 예약으로 업그레이드됩니다.",
+
+        "book.h2":"예약 / 문의",
+        "book.sub":"가장 빠른 방법: 문자 또는 인스타 DM으로 “희망 날짜/시간 + 목표”를 보내주세요.",
+        "book.cta1":"문자로 예약하기",
+        "book.cta2":"전화하기",
+        "book.cta3":"인스타 DM",
+        "book.note":"안내: 인바디 상담 외 무료 체험은 제공하지 않습니다. 1회 티켓으로 이용 가능합니다.",
+        "book.mapTitle":"오시는 길",
+
+        "contact.h3":"연락처",
+        "contact.c1":"예약 방법 <small>문자 / 전화 / 인스타 DM</small>",
+
+        "footer.small":"실제 사진 3~6장(센터/세션/장비/본인)만 추가해도 예약 전환이 확 올라가요."
+      }
+    };
+
+    let lang = "ko";
+    const setLang = (next) => {
+      lang = next;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[lang][key]) el.innerHTML = dict[lang][key];
+      });
+      document.getElementById("langBtn").textContent = (lang === "ko") ? "KR / EN" : "EN / KR";
+      localStorage.setItem("healthyU_lang", lang);
+    };
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      setLang(lang === "ko" ? "en" : "ko");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const saved = localStorage.getItem("healthyU_lang");
+    setLang(saved === "en" ? "en" : "ko");
+  </script>
+</body>
+</html>
